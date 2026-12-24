@@ -1,31 +1,33 @@
-# Быстрый старт: безопасная настройка примеров
+[English](quickstart.md) | [Русский](quickstart.ru.md)
 
-Репозиторий содержит примеры, а не установщик и не гарантию совместимости. Сначала выберите инструмент в [README](README.md), затем сверьте формат файла, способ аутентификации и поддержку параметров с документацией именно вашей версии инструмента. Наличие параметра в примере само по себе не подтверждает, что клиент или выбранная модель его поддерживают.
+# Quickstart: Safely configuring the examples
 
-## 1. Выберите пример для своего инструмента
+This repository contains examples, not an installer or a compatibility guarantee. Start with the tool list in the [README](README.md), then check the file format, authentication method, and setting support against the documentation for your exact tool version. A setting appearing in an example does not, by itself, prove that the client or selected model supports it.
 
-Откройте только относящиеся к вашей задаче файлы в [`configs/`](configs/). Перед переносом настроек проверьте их исходный текст:
+## 1. Choose an example for your tool
 
-- В [`cline-provider.json`](configs/cline-provider.json) и [`kilo-code-settings.json`](configs/kilo-code-settings.json) ключ задан текстовой заглушкой. Замените её локально и не коммитьте заполненный файл.
-- [`opencode.json`](configs/opencode.json) и [`opencode-v1.json`](configs/opencode-v1.json) используют разные схемы. Выберите формат по документации установленной версии OpenCode. В фактических параметрах обоих примеров `allow_fallbacks` включён; комментарии в файлах утверждают обратное, поэтому ориентируйтесь на данные конфигурации и отдельно проверьте фактический маршрут.
-- [`codex-config.toml`](configs/codex-config.toml) ссылается на `OPENROUTER_API_KEY`.
-- [`continue-config.yaml`](configs/continue-config.yaml) содержит `apiKey: ${{ secrets.OPENROUTER_API_KEY }}`. Проверьте по документации Continue, что такая запись поддерживается вашей версией и откуда она берёт значение; не считайте её автоматической подстановкой переменной окружения.
-- [`aider.conf.yml`](configs/aider.conf.yml) содержит параметры модели и API URL. Проверьте способ передачи ключа в самом файле и документации установленной версии Aider.
-- [`claude-code.env`](configs/claude-code.env) — комментарии с альтернативными примерами переменных для разных API-маршрутов, а не готовая проверенная конфигурация. Не смешивайте endpoint, модель и ключ от разных вариантов.
-- [`vscode-mcp.json`](configs/vscode-mcp.json) и [`vscode-settings.json`](configs/vscode-settings.json) — примеры для отдельных настроек VS Code и MCP, не общие параметры маршрутизации моделей.
+Open only the files relevant to your task in [`configs/`](configs/). Check their source before copying settings:
 
-Способ аутентификации различается между файлами и инструментами. Храните реальные ключи вне Git; не вставляйте секреты в общедоступные конфиги, переписку или логи. Не переносите модель, endpoint, параметры контекста, изображений, кэширования или fallback из одного примера в другой без проверки.
+- [`cline-provider.json`](configs/cline-provider.json) and [`kilo-code-settings.json`](configs/kilo-code-settings.json) contain literal key placeholders. Replace them locally and do not commit the filled-in files.
+- [`opencode.json`](configs/opencode.json) and [`opencode-v1.json`](configs/opencode-v1.json) use different schemas. Choose the format documented for your installed OpenCode version. The actual fields in both files set `allow_fallbacks` to `true`, although comments in the files discuss hard-pinning or `false`; follow the actual config values and verify the route separately.
+- [`codex-config.toml`](configs/codex-config.toml) refers to `OPENROUTER_API_KEY`.
+- [`continue-config.yaml`](configs/continue-config.yaml) contains `apiKey: ${{ secrets.OPENROUTER_API_KEY }}`. Check the Continue documentation to confirm whether your version supports this notation and where it gets the value; do not assume it automatically substitutes an environment variable.
+- [`aider.conf.yml`](configs/aider.conf.yml) contains model and API URL settings. Check the file and documentation for your installed Aider version to see how it obtains the key.
+- [`claude-code.env`](configs/claude-code.env) contains commented alternatives for different API routes, not a ready-to-use, verified configuration. Do not mix an endpoint, model, and key from different variants.
+- [`vscode-mcp.json`](configs/vscode-mcp.json) and [`vscode-settings.json`](configs/vscode-settings.json) are examples for separate VS Code and MCP settings, not general model-routing options.
 
-## 2. Проверьте настройку небольшим запросом
+Authentication differs between files and tools. Keep real keys out of Git; do not put secrets in public configs, messages, or logs. Do not copy a model, endpoint, context, image, caching, or fallback setting from one example to another without checking it.
 
-После сверки документации заполните только необходимые локальные значения. Выполните короткий тест на неперсональном тексте. Тестовый запрос может тарифицироваться провайдером. Если клиент показывает фактическую модель или маршрут, проверьте их; затем сверьте фактический расход в панели провайдера. Имя модели в конфиге не доказывает, какой провайдер ответит, особенно если разрешён fallback.
+## 2. Test the setup with a small request
 
-В этом репозитории нет обязательного проверочного скрипта. Прочитайте скрипт перед запуском и учитывайте его реальные действия:
+After checking the documentation, fill in only the local values you need. Run a short test using non-personal text. The provider may charge for the test request. If the client reports the actual model or route, check it, then compare actual usage in the provider dashboard. A model name in the config does not prove which provider will answer, especially when fallback is allowed.
 
-- [`or-price.sh`](scripts/or-price.sh) получает публичные данные цен без ключа и считает оценку для заданного профиля. Это не фактический счёт, а цены и доступность могут измениться.
-- [`check-claude-model.ps1`](scripts/check-claude-model.ps1), [`check-route.ps1`](scripts/check-route.ps1) и [`verify-model.ps1`](scripts/verify-model.ps1) отправляют тестовые API-запросы, которые могут быть платными. `check-route.ps1` также читает данные о лимите ключа и балансе. У `verify-model.ps1` расчёт стоимости ошибочен, а в режиме прямого API возможна отправка ключа не тому провайдеру; не используйте его оценку расходов.
-- [`check-env.ps1`](scripts/check-env.ps1) выводит части найденных API-ключей. Не запускайте его в терминале, вывод которого сохраняется или доступен другим.
-- [`orcheck.ps1`](scripts/orcheck.ps1) читает баланс, расход и сведения о текущем ключе; его вывод содержит финансовые данные.
-- [`or-keys.sh`](scripts/or-keys.sh) — административная утилита для управления ключами и пресетами, а не шаг обычной настройки. Она требует Management API key; команды могут создавать, включать, отключать или удалять ключи и менять пресеты. Создание может вывести полный новый ключ, а удаление необратимо и не запрашивает дополнительного подтверждения. Перед любой командой проверьте её аргументы и исходный код.
+There is no required verification script in this repository. Read a script before running it and account for what it actually does:
 
-Не отправляйте приватные промпты или исходники провайдеру, если его условия обработки данных вам не подходят. Перед платным запросом, чтением данных аккаунта или административной командой убедитесь, что понимаете её последствия.
+- [`or-price.sh`](scripts/or-price.sh) fetches public pricing data without a key and estimates cost for the supplied profile. It is not an actual bill; prices and availability can change.
+- [`check-claude-model.ps1`](scripts/check-claude-model.ps1), [`check-route.ps1`](scripts/check-route.ps1), and [`verify-model.ps1`](scripts/verify-model.ps1) send test API requests that may be billed. `check-route.ps1` also reads key-limit and balance data. `verify-model.ps1` has an incorrect cost calculation, and in direct-API mode it may send a key to the wrong provider; do not use its cost estimate.
+- [`check-env.ps1`](scripts/check-env.ps1) prints key fragments—up to the first 10 and last 4 characters of `OPENROUTER_API_KEY`, and up to the first 6 and last 4 of `DEEPSEEK_API_KEY`. A short key may be exposed in full. Do not run it in a terminal whose output is saved or accessible to others.
+- [`orcheck.ps1`](scripts/orcheck.ps1) reads balance, spending, and current-key details; its output contains financial information.
+- [`or-keys.sh`](scripts/or-keys.sh) is an administrative tool for managing keys and presets, not an ordinary setup step. It requires a Management API key; commands can create, enable, disable, or delete keys and change presets. Creating a key may print the full key, and deletion is irreversible with no additional confirmation. Check its arguments and source before running any command.
+
+Do not send private prompts or source code to a provider if its data-handling terms are not acceptable to you. Before a paid request, account-data read, or administrative command, make sure you understand its consequences.

@@ -1,65 +1,69 @@
+[English](README.md) | [Русский](README.ru.md)
+
 # Coding Agent Routing
 
-Конфигурационные примеры для подключения coding agents к моделям и API-провайдерам. В текущих файлах основной сценарий — DeepSeek через OpenRouter; набор примеров охватывает инструменты для редактора и терминала.
+Configuration examples for connecting coding agents to models and API providers. The current files focus on DeepSeek through OpenRouter, with examples for editor and terminal tools.
 
-Это отправная точка, а не универсальный установщик или гарантия совместимости. Каждый конфиг нужно сверять с версией своего инструмента и выбранным API. Сам факт наличия файла не означает, что все модели, провайдеры и функции одинаково поддерживаются.
+This is a starting point—not a universal installer or a guarantee of compatibility. Check each config against the documentation for your installed tool version and chosen API. A file being present does not mean every model, provider, or feature is supported in the same way.
 
-## Начало работы
+For a guided, safety-focused walkthrough, see the [Quickstart](quickstart.md).
 
-1. Выберите свой инструмент в таблице и откройте соответствующий пример в [`configs/`](configs/).
-2. Сверьте схему файла и параметры с документацией установленной версии инструмента. Замените заглушки и проверьте выбранную модель, endpoint, fallback-поведение и настройки контекста.
-3. Настройте учётные данные именно тем способом, который указан в выбранном конфиге. В репозитории нет одной общей переменной для всех инструментов; не вставляйте реальные ключи в Git.
-4. Запустите небольшую задачу без приватного кода. Если клиент или провайдер показывает фактический маршрут, проверьте его там; не все клиенты возвращают такую информацию. Сверяйте расход в панели провайдера.
+## Getting started
 
-Тестовые запросы могут тарифицироваться. Не используйте приватные промпты или исходники с провайдером, чьи условия обработки данных вам не подходят.
+1. Choose your tool in the table and open the matching example in [`configs/`](configs/).
+2. Check the file schema and settings against the documentation for your installed tool version. Replace placeholders locally, and verify the selected model, endpoint, fallback behavior, and context settings.
+3. Set credentials using the method specified for that particular config. There is no single shared environment variable for every tool. Never commit real keys to Git.
+4. Run a small test using non-private text. If the client reports the actual route, check it there; not every client provides this information. Compare actual usage in the provider dashboard.
 
-## Конфигурационные примеры
+Test requests may incur charges. Do not send private prompts or source code to a provider whose data-handling terms are not acceptable to you.
 
-| Инструмент | Файл | Учётные данные и замечания |
+## Configuration examples
+
+| Tool | File | Credentials and notes |
 |---|---|---|
-| Cline | [`configs/cline-provider.json`](configs/cline-provider.json) | В образце есть literal placeholders: замените их локально. Конфиг не демонстрирует подстановку `OPENROUTER_API_KEY` из окружения. |
-| Kilo Code | [`configs/kilo-code-settings.json`](configs/kilo-code-settings.json) | В образце есть literal placeholders: замените их локально. Не предполагайте, что Cline и Kilo используют тот же способ аутентификации. |
-| OpenCode | [`configs/opencode.json`](configs/opencode.json) | Схема отличается от `opencode-v1.json`; в обоих примерах разрешён fallback, поэтому ни один не означает жёсткую фиксацию на одном провайдере. Используется `OPENROUTER_API_KEY`. |
-| OpenCode (другая схема) | [`configs/opencode-v1.json`](configs/opencode-v1.json) | Сверьте формат с установленной версией OpenCode. В этом примере тоже разрешён fallback. |
-| Codex CLI | [`configs/codex-config.toml`](configs/codex-config.toml) | Используется `OPENROUTER_API_KEY`. |
-| Continue | [`configs/continue-config.yaml`](configs/continue-config.yaml) | Используется `OPENROUTER_API_KEY`. |
-| Aider | [`configs/aider.conf.yml`](configs/aider.conf.yml) | Проверьте способ аутентификации в самом файле и в документации своей версии. |
-| Claude Code | [`configs/claude-code.env`](configs/claude-code.env) | Используются переменные с префиксом `ANTHROPIC_`. При прямом DeepSeek API нужен `DEEPSEEK_API_KEY`; не заменяйте его автоматически на ключ OpenRouter. |
-| VS Code MCP | [`configs/vscode-mcp.json`](configs/vscode-mcp.json) | Пример MCP-конфигурации; проверяйте требования конкретного MCP-сервера. |
-| VS Code settings | [`configs/vscode-settings.json`](configs/vscode-settings.json) | Пример настроек редактора. |
+| Cline | [`configs/cline-provider.json`](configs/cline-provider.json) | The sample contains literal placeholders; replace them locally. It does not demonstrate reading `OPENROUTER_API_KEY` from the environment. |
+| Kilo Code | [`configs/kilo-code-settings.json`](configs/kilo-code-settings.json) | The sample contains literal placeholders; replace them locally. Do not assume Cline and Kilo use the same authentication method. |
+| OpenCode | [`configs/opencode.json`](configs/opencode.json) | Its schema differs from `opencode-v1.json`. The actual fields in both examples allow fallback, so neither is a strict pin to one provider. Uses `OPENROUTER_API_KEY`. |
+| OpenCode (alternate schema) | [`configs/opencode-v1.json`](configs/opencode-v1.json) | Check the format against your installed OpenCode version. This example also allows fallback in its actual fields. |
+| Codex CLI | [`configs/codex-config.toml`](configs/codex-config.toml) | Uses `OPENROUTER_API_KEY`. |
+| Continue | [`configs/continue-config.yaml`](configs/continue-config.yaml) | Contains `apiKey: ${{ secrets.OPENROUTER_API_KEY }}`. Check whether your Continue version supports this notation and how it resolves the value; do not assume it automatically reads an environment variable. |
+| Aider | [`configs/aider.conf.yml`](configs/aider.conf.yml) | The file comments show `OPENROUTER_API_KEY`; verify the credential lookup for your installed Aider version in the file and its documentation. |
+| Claude Code | [`configs/claude-code.env`](configs/claude-code.env) | Shows route-specific `ANTHROPIC_*` and `CLAUDE_CODE_*` settings. Credential names differ across examples and helper scripts: the config shows `ANTHROPIC_AUTH_TOKEN`, `check-claude-model.ps1` also accepts `ANTHROPIC_API_KEY`, and `verify-model.ps1 -Provider direct` uses `OPENROUTER_API_KEY` if it is already set, falling back to `DEEPSEEK_API_KEY` only when it is not. Use the key for the intended route; do not substitute one provider's key for another. |
+| VS Code MCP | [`configs/vscode-mcp.json`](configs/vscode-mcp.json) | MCP configuration example. The file notes a VS Code 1.102+ requirement; check the specific MCP server's requirements too. |
+| VS Code settings | [`configs/vscode-settings.json`](configs/vscode-settings.json) | Example editor settings. |
 
-Настройки Cline, Kilo Code и Claude Code в разных файлах могут расходиться. Не переносите значения между примерами вслепую: отдельно проверяйте модель, endpoint, контекст, изображения и кэширование.
+Cline, Kilo Code, and Claude Code settings can differ across files. Do not copy values between examples blindly: check the model, endpoint, context, image support, and caching separately.
 
-## Скрипты: что происходит при запуске
+## Scripts: what they do when run
 
-Скрипты — отдельные утилиты, а не обязательная часть настройки. Перед запуском прочитайте их код, параметры, тип используемого ключа и ожидаемый вывод.
+These scripts are separate utilities, not required setup steps. Read each script's code, parameters, credential type, and expected output before running it.
 
-| Скрипт | Что делает и на что обратить внимание |
+| Script | Behavior and cautions |
 |---|---|
-| [`or-price.sh`](scripts/or-price.sh) | Читает публичные данные о ценах OpenRouter; API-ключ для этого не нужен. Итог — оценка по заданному профилю, а не фактический счёт. Модель и нагрузка по умолчанию являются примерами; цены и доступность меняются. |
-| [`check-env.ps1`](scripts/check-env.ps1) | Проверяет окружение и при наличии ключа обращается к API. Выводит первые 10 и последние 4 символа ключей `OPENROUTER_API_KEY` и `DEEPSEEK_API_KEY`; короткий ключ может раскрыться целиком. Не запускайте в терминале, вывод которого сохраняется или показывается другим. |
-| [`verify-model.ps1`](scripts/verify-model.ps1) | Отправляет два тестовых запроса, которые могут тарифицироваться. Скрипт сейчас не следует использовать для проверки стоимости: расчёт OpenRouter занижен в 1 000 000 раз, а в режиме прямого API возможна отправка ключа не тому провайдеру. Не полагайтесь на его оценку расходов до исправления. |
-| [`check-route.ps1`](scripts/check-route.ps1) | Отправляет один платный тестовый POST-запрос и выполняет GET-запросы за лимитом ключа и балансом аккаунта. Не меняет настройки аккаунта, но использует ключ и выводит финансовые данные; параметры маршрута и оценки в скрипте могут быть привязаны к конкретной конфигурации. |
-| [`check-claude-model.ps1`](scripts/check-claude-model.ps1) | Отправляет один тестовый запрос, который может тарифицироваться, чтобы проверить ответ модели Claude Code. Проверьте переменные и endpoint перед запуском. |
-| [`orcheck.ps1`](scripts/orcheck.ps1) | Только GET-запросы: читает кредиты, расход и данные текущего ключа OpenRouter. Не меняет аккаунт, но выводит личную финансовую информацию. |
+| [`or-price.sh`](scripts/or-price.sh) | Reads public OpenRouter pricing data; it needs no API key. The result is an estimate for the supplied profile, not an actual bill. The default model and workload are examples; prices and availability change. |
+| [`check-env.ps1`](scripts/check-env.ps1) | Checks the environment and, when a key is present, calls the API. It prints up to the first 10 and last 4 characters of `OPENROUTER_API_KEY`, and up to the first 6 and last 4 of `DEEPSEEK_API_KEY`; a short key may be exposed in full. Do not run it in a terminal whose output is saved or visible to others. |
+| [`verify-model.ps1`](scripts/verify-model.ps1) | Sends two test requests that may be billed. Do not use it to check cost: the OpenRouter calculation is 1,000,000 times too low, and direct mode may send an existing `OPENROUTER_API_KEY` to DeepSeek instead of using `DEEPSEEK_API_KEY`. Do not rely on its cost estimate until fixed. |
+| [`check-route.ps1`](scripts/check-route.ps1) | Sends one paid test POST request and makes GET requests for key limits and account balance. It does not change account settings, but it uses the key and prints financial information; route parameters and estimates may be tied to a specific config. |
+| [`check-claude-model.ps1`](scripts/check-claude-model.ps1) | Sends one test request that may be billed to check the model response on the Claude Code route. Verify the environment variables and endpoint before running it. |
+| [`orcheck.ps1`](scripts/orcheck.ps1) | Uses GET requests only to read credits, spending, current-key details, and public model pricing. It does not change the account, but its output contains private financial information. |
 
-### Администрирование OpenRouter
+### OpenRouter administration
 
-[`or-keys.sh`](scripts/or-keys.sh) — административная утилита, не часть обычной настройки. Она требует Management API key. Команды могут создавать, включать или отключать ключи и менять пресеты; удаление ключа необратимо и не запрашивает дополнительного подтверждения. Создание выводит новый ключ целиком, а `list` без `jq` может показать сырой JSON. Не запускайте команды управления без проверки исходного кода, аргументов и вывода; не сохраняйте показанный ключ в логах или Git.
+[`or-keys.sh`](scripts/or-keys.sh) is an administrative utility, not part of ordinary setup. It requires a Management API key. Commands can create, enable, or disable keys and change presets; deleting a key is irreversible and does not ask for additional confirmation. Creating a key prints the full new key, and `list` without `jq` may print raw JSON. Do not run management commands without checking the source, arguments, and output; do not save a displayed key in logs or Git.
 
-## Безопасность и приватность
+## Security and privacy
 
-- Храните секреты вне репозитория — в переменных окружения или менеджере секретов. Учитывайте, что разные конфиги ожидают разные переменные или literal placeholders.
-- Сначала проверяйте маршрут на неперсональном тестовом запросе. Клиент может не показывать фактического провайдера; имя модели в конфиге не подтверждает, какой endpoint ответил.
-- Сверяйте реальный расход в панели провайдера. Оценочные скрипты и локальные тарифы могут отставать от текущих цен.
-- Перед запуском учитывайте, может ли скрипт отправить платный запрос, прочитать данные аккаунта или изменить его состояние.
+- Keep secrets outside the repository—in environment variables or a secrets manager. Different configs may expect different variables or literal placeholders.
+- Check routing first with a non-personal test request. A client may not report the actual provider; the model name in a config does not prove which endpoint responded.
+- Compare actual usage in the provider dashboard. Estimate scripts and local rate assumptions may lag behind current prices.
+- Before running a script, check whether it can send a paid request, read account data, or change account state.
 
-## Структура репозитория
+## Repository structure
 
-- [`configs/`](configs/) — примеры конфигураций инструментов.
-- [`scripts/`](scripts/) — вспомогательные проверки и утилиты.
-- [`LICENSE`](LICENSE) — условия лицензии.
+- [`configs/`](configs/) — example tool configurations.
+- [`scripts/`](scripts/) — helper checks and utilities.
+- [`LICENSE`](LICENSE) — license terms.
 
-## Вклад
+## Contributing
 
-Предложения по новым конфигурациям и исправлениям приветствуются. Указывайте проверенную версию инструмента и провайдера; не публикуйте API-ключи, данные аккаунтов, личные расходы или содержимое приватных проектов.
+Suggestions for new configurations and fixes are welcome. Include the tool and provider versions you verified; do not publish API keys, account data, personal spending information, or private project content.
